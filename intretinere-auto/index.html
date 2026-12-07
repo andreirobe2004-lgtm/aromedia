@@ -81,6 +81,8 @@ h2{font-size:clamp(28px,4vw,44px)}
 @media(max-width:700px){
   .split{grid-template-columns:minmax(0,1fr);min-height:0}
   .wall{justify-content:flex-start;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
+  h2{font-size:clamp(22px,6.6vw,28px);text-wrap:pretty}
+  h2.fit2{font-size:calc((100vw - 2*max(5vw,16px))/15.6)}
   .wall.grid{flex-wrap:nowrap;max-width:none;margin-inline:calc(-1*max(5vw,16px))}
   .swipe{display:block}
   .clip,.wall.grid .clip{flex:0 0 44vw;max-width:none}
@@ -106,7 +108,7 @@ h2{font-size:clamp(28px,4vw,44px)}
 
 <section class="band"><div class="wrap">
   <p class="k">Cine suntem · ARO Media</p>
-  <h2>Reclame video dedicate brandului auto</h2>
+  <h2 class="fit2">Reclame video dedicate brandului auto</h2>
   <p class="lead">Agenție de reclame video și conținut social media. Producție cu actori și locații reale.</p>
   <div class="tiles">
     <div class="tile"><div class="n">01</div><h3>Ce facem</h3><p>Concept, script, filmare și montaj pentru reclame Meta și TikTok.</p></div>

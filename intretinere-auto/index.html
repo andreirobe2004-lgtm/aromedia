@@ -64,6 +64,12 @@ h2{font-size:clamp(28px,4vw,44px)}
 .price .k{color:var(--cu2)}
 .price .big{font-size:clamp(40px,6vw,72px);white-space:nowrap}
 .price .big.lt{white-space:normal;font-size:clamp(30px,4.2vw,52px)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.step{display:flex;gap:18px;align-items:flex-start;background:var(--soft);padding:24px clamp(22px,3vw,32px)}
+.step .n{flex:0 0 auto;min-width:40px;margin:0;font-family:"Archivo Black","Arial Black",sans-serif;color:var(--cu);font-size:28px;line-height:1}
+.step h3{font-size:17px;margin:2px 0 8px}
+.step p{margin:0;font-size:15px;color:#4a4643}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
 .price .cur{font-family:"Archivo Black","Arial Black",sans-serif;color:var(--cu2);font-size:20px;margin-top:6px}
 .price p{font-weight:700;font-size:18px;margin:22px 0 0}
 .deliv{background:var(--cu);padding:clamp(26px,3.5vw,44px)}
@@ -131,8 +137,12 @@ h2{font-size:clamp(28px,4vw,44px)}
   <h2>Ofertă customizată în funcție de proiect</h2>
   <p class="lead">Bugetul este reprezentat de complexitatea producției, numărul de livrabile, numărul de actori și spațiile de filmare. Colaborările pe termen mediu-lung înseamnă automat oferte mai avantajoase.</p>
   <div class="offer">
-    <div class="price"><p class="k">Colaborări pe termen mediu-lung</p><div class="big lt">Oferte mai avantajoase</div><p>Cu cât colaborăm mai mult, cu atât costul per material video scade.</p></div>
+    <div class="price"><p class="k">Colaborări pe termen mediu-lung</p><div class="big lt">Ofertă avantajoasă</div></div>
     <div class="deliv"><p class="k">Livrare</p><div class="big">7–10 zile</div><p>Materialele finale ajung la voi în 7–10 zile de la filmare.</p></div>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><div><h3>Pachet de testare</h3><p>Începem cu câteva materiale, ca să vedem ce funcționează pentru brandul vostru.</p></div></div>
+    <div class="step"><span class="n">02</span><div><h3>Colaborare pe volum crescut</h3><p>Continuăm cu un pachet de 20–30 de materiale video, la o ofertă avantajoasă.</p></div></div>
   </div>
 </div></section>
 

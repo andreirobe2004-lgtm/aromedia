@@ -48,12 +48,13 @@ h2{font-size:clamp(28px,4vw,44px)}
 
 /* video walls */
 .wall{display:flex;gap:16px;justify-content:safe center;margin-top:32px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.wall.grid{flex-wrap:wrap;row-gap:28px}
+.wall.grid{flex-wrap:wrap;row-gap:28px;max-width:980px;margin-inline:auto}
 .wall.grid .clip{flex:0 0 180px}
 .clip{flex:1 1 0;max-width:210px;min-width:120px;scroll-snap-align:start;margin:0;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:center}
 .clip video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--ink)}
 .clip span{display:block;margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .clip:focus-visible{outline:3px solid var(--cu);outline-offset:4px}
+.swipe{display:none;margin:10px 0 -18px;font-size:13px;font-weight:600;color:var(--cu)}
 .hint{margin:14px 0 0;color:var(--mute);font-size:14px;text-align:center}
 .alt{background:var(--soft)}
 
@@ -80,7 +81,8 @@ h2{font-size:clamp(28px,4vw,44px)}
 @media(max-width:700px){
   .split{grid-template-columns:minmax(0,1fr);min-height:0}
   .wall{justify-content:flex-start;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}
-  .wall.grid{flex-wrap:nowrap}
+  .wall.grid{flex-wrap:nowrap;max-width:none}
+  .swipe{display:block}
   .clip,.wall.grid .clip{flex:0 0 44vw;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){.wall{scroll-behavior:auto}}
@@ -114,19 +116,14 @@ h2{font-size:clamp(28px,4vw,44px)}
 </div></section>
 
 <section class="band alt"><div class="wrap">
-  <p class="k">Portofoliu · Curățare auto</p>
-  <h2>Soluții de curățare</h2>
-  <div class="wall" data-wall="solutie05:Soluție curățare"></div>
+  <p class="k">Portofoliu · Industria auto</p>
+  <h2>Produse și accesorii auto</h2>
+  <p class="swipe">Glisează pentru mai multe clipuri →</p>
+  <div class="wall grid" data-wall="autogedal1:Autogedal,car05:Car Supreme,autogedal_covorase2:Autogedal,carshades2:Car Supreme,bicicleta:Autogedal,outingo:Car Supreme,carsupreme_heko1:Car Supreme,safeclamp:Car Supreme,autogedal15:Autogedal,solutie05:Soluție curățare"></div>
   <p class="hint">Apasă pe un clip ca să-l vezi mare, cu sunet.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
-  <p class="k">Portofoliu · Industria auto</p>
-  <h2>Echipamente și accesorii auto</h2>
-  <div class="wall grid" data-wall="autogedal1:Autogedal,car05:Car Supreme,autogedal_covorase2:Autogedal,carshades2:Car Supreme,bicicleta:Autogedal,outingo:Car Supreme,carsupreme_heko1:Car Supreme,safeclamp:Car Supreme,autogedal15:Autogedal"></div>
-</div></section>
-
-<section class="band alt"><div class="wrap">
   <p class="k">Cum lucrăm</p>
   <h2>Ofertă customizată în funcție de proiect</h2>
   <p class="lead">Bugetul este reprezentat de complexitatea producției, numărul de livrabile, numărul de actori și spațiile de filmare. Colaborările pe termen mediu-lung înseamnă automat oferte mai avantajoase.</p>

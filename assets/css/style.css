@@ -254,7 +254,7 @@ section { padding: clamp(64px, 10vw, 128px) 0; }
 .tag.no { color: var(--muted); text-decoration: line-through; }
 .tag.yes { color: var(--on-accent); background: var(--red); border-color: var(--red); }
 .case-col .frame { max-width: 220px; margin: 0 auto; width: 100%; }
-.case-col.comfy .frame { filter: grayscale(1); opacity: .65; }
+.case-col.comfy .frame { filter: grayscale(.85); opacity: .8; }
 .case-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
 .case-list li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
 .case-list li span:first-child { font-family: var(--f-mono); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); padding-top: 3px; }

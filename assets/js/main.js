@@ -127,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const f = btn.dataset.filter;
       track("portfolio_filter", { categorie: f });
       filters.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-      document.querySelectorAll("[data-niche]").forEach(w => { w.hidden = !(f === "toate" || w.dataset.niche === f); });
+      document.querySelectorAll("[data-niche]").forEach(w => { w.hidden = !(f === "toate" || w.dataset.niche.split(" ").includes(f)); });
     }));
   }
   /* Clipurile din portofoliu pornesc singure (fără sunet) când ajungi la ele.

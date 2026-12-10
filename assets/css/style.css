@@ -673,3 +673,7 @@ section { padding: clamp(64px, 10vw, 128px) 0; }
 .step-cta .btn { border-color: #0c0c0d; color: #0c0c0d; justify-self: start; }
 .step-cta .btn:hover { background: #0c0c0d; color: #f4f3ef; }
 .step-cta .btn { font-size: .9rem; padding: .8em 1em; white-space: nowrap; }
+
+/* Filtre portofoliu: numărul de clipuri */
+.filters .cnt { font-size: .78em; opacity: .55; margin-left: 4px; }
+.filters { position: sticky; top: 68px; z-index: 5; background: var(--paper); padding: 12px 0; margin-top: -12px; }

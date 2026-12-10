@@ -681,3 +681,12 @@ section { padding: clamp(64px, 10vw, 128px) 0; }
 .reel-track { will-change: transform; transform: translate3d(0,0,0); backface-visibility: hidden; }
 @keyframes reel { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
 .reel-track li:nth-child(odd) { transform: translate3d(0,14px,0); }
+
+/* Rezultate cu capturi reale */
+.results-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 860px) { .results-2 { grid-template-columns: 1fr; } }
+.results-2 .big { font-size: clamp(2.4rem, 4.6vw, 3.6rem); color: var(--red); }
+.results-2 .what { font-size: 1.1rem; }
+.shot-img { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.shot-img img { width: 100%; height: auto; display: block; }
+.shot-img:hover { border-color: var(--red); }

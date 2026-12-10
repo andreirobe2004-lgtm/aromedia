@@ -677,3 +677,7 @@ section { padding: clamp(64px, 10vw, 128px) 0; }
 /* Filtre portofoliu: numărul de clipuri */
 .filters .cnt { font-size: .78em; opacity: .55; margin-left: 4px; }
 .filters { position: sticky; top: 68px; z-index: 5; background: var(--paper); padding: 12px 0; margin-top: -12px; }
+/* Buclă mai fluidă: animația rămâne pe placa video */
+.reel-track { will-change: transform; transform: translate3d(0,0,0); backface-visibility: hidden; }
+@keyframes reel { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+.reel-track li:nth-child(odd) { transform: translate3d(0,14px,0); }

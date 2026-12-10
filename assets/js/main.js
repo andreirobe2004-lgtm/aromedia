@@ -88,15 +88,22 @@ document.addEventListener("DOMContentLoaded", () => {
   if (reelTrack) {
     // dublăm clipurile ca bucla să nu aibă cusătură
     [...reelTrack.children].forEach(li => reelTrack.appendChild(li.cloneNode(true)));
-    const reelVids = reelTrack.querySelectorAll("video");
-    reelVids.forEach(v => { v.muted = true; });
+    const reelVids = [...reelTrack.querySelectorAll("video")];
     const reel = reelTrack.parentElement;
-    const toggle = on => {
-      reel.classList.toggle("paused", !on);
-      reelVids.forEach(v => (on ? v.play().catch(() => {}) : v.pause()));
-    };
-    if ("IntersectionObserver" in window) new IntersectionObserver(es => toggle(es[0].isIntersecting), { threshold: 0 }).observe(reel);
+    reelVids.forEach(v => { v.muted = true; v.autoplay = false; v.removeAttribute("autoplay"); v.preload = "none"; v.pause(); });
+    if ("IntersectionObserver" in window) {
+      // rulează doar clipurile care se văd; restul stau pe pauză
+      const vis = new IntersectionObserver(es => es.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); }
+        else v.pause();
+      }), { root: reel, rootMargin: "0px 200px", threshold: 0 });
+      reelVids.forEach(v => vis.observe(v));
+      // bucla se oprește complet când nu e pe ecran
+      new IntersectionObserver(es => reel.classList.toggle("paused", !es[0].isIntersecting), { threshold: 0 }).observe(reel);
+    } else reelVids.forEach(v => v.play().catch(() => {}));
   }
+
 
   /* ---------- Black Friday: bandă, countdown, expirare ---------- */
   const end = new Date(CONFIG.bfEnd).getTime();

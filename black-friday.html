@@ -23,19 +23,13 @@
 <body>
 <a class="skip" href="#continut">Sari la conținut</a>
 
-<div class="promo" data-bf>
-  <div class="wrap">
-    <span class="dot" aria-hidden="true"></span>
-    <span>Black Friday 2026: pachete personalizate până pe 30 noiembrie.</span>
-    <a href="/black-friday.html">Vezi oferta →</a>
-  </div>
-</div>
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="/" aria-label="ARO Media, prima pagină"><span class="rec" aria-hidden="true"></span>ARO<span class="light">MEDIA</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Meniu</button>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="/#model">Cum lucrăm</a>
+      <a href="/#abordare">Abordare</a>
+      <a href="/#proces">Cum lucrăm</a>
       <a href="/portofoliu.html">Portofoliu</a>
       <a href="/#pachete">Costuri</a>
       <a href="/agentii.html">Pentru agenții</a>
@@ -73,7 +67,7 @@
     </div>
     <div class="cards">
       <div class="card"><span class="mono red">01</span><h3>Produsele pe care le împingi de Black Friday</h3><p>Link-urile lor. Pornim de la ce vrei să vinzi, nu de la un pachet standard.</p></div>
-      <div class="card"><span class="mono red">02</span><h3>Câte creative și ce structură</h3><p>Mai multe hook-uri pe același body pentru testare rapidă, sau clipuri unice pentru unghiuri diferite.</p></div>
+      <div class="card"><span class="mono red">02</span><h3>Câte creative și ce structură</h3><p>Volumul orientativ de reclame de care ai nevoie în perioada de vârf.</p></div>
       <div class="card"><span class="mono red">03</span><h3>Cine trebuie să apară</h3><p>Vârsta, genul și profilul actorului. Omul din reclamă trebuie să semene cu cel care cumpără.</p></div>
     </div>
     <p class="single-alt">Atenție la calendar: casting, filmare și montaj durează. Ca să ai creativele rulate și testate înainte de vârful de trafic, cu cât începem mai devreme, cu atât mai bine.</p>
@@ -88,72 +82,39 @@
       <div class="direct"><a href="tel:+407XXXXXXXX">07XX XXX XXX</a><a href="mailto:contact@aromedia.ro">contact@aromedia.ro</a></div>
     </div>
     <div><form class="form" data-lead data-subject="Ofertă Black Friday 2026 — ARO Media" novalidate>
+  <div class="field">
+    <label for="f-magazin">Link-ul magazinului</label>
+    <input id="f-magazin" name="Magazin" type="url" inputmode="url" required placeholder="https://magazinul-tau.ro">
+  </div>
   <fieldset>
-    <legend>1 · Produsul</legend>
-    <div class="field">
-      <label for="f-produs">Link-ul produsului sau al produselor</label>
-      <textarea id="f-produs" name="Produs(e)" required placeholder="https://magazinul-tau.ro/produs-1&#10;https://magazinul-tau.ro/produs-2"></textarea>
+    <legend class="lbl-plain">Volum orientativ de creative</legend>
+    <div class="choice three" role="radiogroup" aria-label="Volum orientativ de creative">
+      <label><input type="radio" name="Volum creative" value="5–10" required> 5–10 creative</label>
+      <label><input type="radio" name="Volum creative" value="10–20"> 10–20 creative</label>
+      <label><input type="radio" name="Volum creative" value="20–30"> 20–30 creative</label>
     </div>
   </fieldset>
-  <fieldset>
-    <legend>2 · Câte creative și ce structură</legend>
-    <div class="choice" role="radiogroup" aria-label="Structura">
-      <label><input type="radio" id="f-structura-hooks" name="Structura" value="Mai multe hook-uri pe același body" checked> Mai multe hook-uri pe același body <small>Body × Hooks. Cel mai eficient pentru testare.</small></label>
-      <label><input type="radio" name="Structura" value="Clipuri unice cap-coadă"> Clipuri unice cap-coadă <small>Fiecare cu scenariul lui. Pentru produse sau unghiuri foarte diferite.</small></label>
+  <div class="field">
+    <label for="f-nume">Nume</label>
+    <input id="f-nume" name="Nume" type="text" autocomplete="name" required>
+  </div>
+  <div class="row2">
+    <div class="field">
+      <label for="f-tel">Telefon</label>
+      <input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required>
     </div>
     <div class="field">
-      <label for="f-numar">Câte creative îți trebuie? <span class="hint">(aproximativ, sau „nu știu încă”)</span></label>
-      <input id="f-numar" name="Număr creative" type="text" placeholder="ex. 3 body × 10 hook-uri = 30 creative">
+      <label for="f-email">Email</label>
+      <input id="f-email" name="Email" type="email" autocomplete="email" required>
     </div>
-  </fieldset>
-  <fieldset>
-    <legend>3 · Cine apare în reclamă</legend>
-    <div class="row3">
-      <div class="field">
-        <label for="f-varsta">Vârsta actorului</label>
-        <select id="f-varsta" name="Vârstă actor">
-          <option value="">Alege</option>
-          <option>18–25</option><option>25–35</option><option>35–45</option>
-          <option>45–60</option><option>60+</option><option>Mai multe vârste</option><option>Nu știu, recomandați voi</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-gen">Gen</label>
-        <select id="f-gen" name="Gen actor">
-          <option value="">Alege</option>
-          <option>Femeie</option><option>Bărbat</option><option>Ambele</option><option>Nu contează</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-profil">Profil</label>
-        <input id="f-profil" name="Profil actor" type="text" placeholder="ex. mamă, fermier, IT-ist">
-      </div>
-    </div>
-  </fieldset>
-  <fieldset>
-    <legend>4 · Datele tale</legend>
-    <div class="field">
-      <label for="f-nume">Nume</label>
-      <input id="f-nume" name="Nume" type="text" autocomplete="name" required>
-    </div>
-    <div class="row2">
-      <div class="field">
-        <label for="f-tel">Telefon</label>
-        <input id="f-tel" name="Telefon" type="tel" autocomplete="tel" required>
-      </div>
-      <div class="field">
-        <label for="f-email">Email</label>
-        <input id="f-email" name="Email" type="email" autocomplete="email" required>
-      </div>
-    </div>
-    <div class="field">
-      <label for="f-obs">Altceva ce ar trebui să știm? <span class="hint">(opțional: ce reclame ai rulat, ce a mers, buget de test)</span></label>
-      <textarea id="f-obs" name="Observații"></textarea>
-    </div>
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
-    <label class="consent"><input type="checkbox" required name="Acord date" value="da"> Sunt de acord ca ARO Media să folosească aceste date ca să-mi răspundă la cerere, conform <a href="/confidentialitate.html">politicii de confidențialitate</a>.</label>
-  </fieldset>
-  <button class="btn btn-primary" type="submit">Trimite-mi produsul, îți spun ce aș filma <span class="arr">→</span></button>
+  </div>
+  <div class="field">
+    <label for="f-obs">Altceva ce ar trebui să știm? <span class="hint">(opțional)</span></label>
+    <textarea id="f-obs" name="Observații"></textarea>
+  </div>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+  <label class="consent"><input type="checkbox" required name="Acord date" value="da"> <span>Sunt de acord ca ARO Media să folosească aceste date ca să-mi răspundă la cerere, conform <a href="/confidentialitate.html">politicii de confidențialitate</a>.</span></label>
+  <button class="btn btn-primary" type="submit">Cere oferta personalizată <span class="arr">→</span></button>
   <p class="form-status" role="status" aria-live="polite"></p>
 </form></div>
   </div>
@@ -166,16 +127,16 @@
     <div class="foot-grid">
       <div>
         <a class="logo" href="/"><span class="rec" aria-hidden="true"></span>ARO<span class="light">MEDIA</span></a>
-        <p>Reclame video short-form 9:16 pentru magazine online. Body-uri, hook-uri și variații pe care le poți testa pe Meta și TikTok.</p>
+        <p>Reclame video pentru magazine online, cu actori de orice profil, filmate în locații relevante produsului.</p>
       </div>
       <div>
         <h4>Site</h4>
         <ul>
-          <li><a href="/#model">Modelul Body × Hooks</a></li>
+          <li><a href="/#abordare">Abordarea noastră</a></li>
+          <li><a href="/#proces">Cum lucrăm</a></li>
           <li><a href="/portofoliu.html">Portofoliu</a></li>
           <li><a href="/#pachete">Costuri</a></li>
-          <li><a href="/black-friday.html">Black Friday 2026</a></li>
-          <li><a href="/agentii.html">Pentru agenții</a></li>
+                    <li><a href="/agentii.html">Pentru agenții</a></li>
         </ul>
       </div>
       <div>

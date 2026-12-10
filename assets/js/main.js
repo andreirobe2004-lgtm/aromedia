@@ -43,6 +43,61 @@ document.addEventListener("DOMContentLoaded", () => {
     revealEls.forEach(el => el.classList.add("in"));
   }
 
+  /* ---------- Harta: traseul se desenează pe măsură ce derulezi ---------- */
+  const route = document.querySelector("[data-route]");
+  if (route) {
+    const map = route.querySelector(".route-map");
+    const svg = map.querySelector(".route-line");
+    const bg = svg.querySelector(".route-bg"), fg = svg.querySelector(".route-fg");
+    const pins = [...map.querySelectorAll("[data-pin]")];
+    const items = pins.map(p => p.closest(".stop, .route-end"));
+    const zones = [...map.querySelectorAll(".zone")];
+    let len = 0;
+    const layout = () => {
+      const box = map.getBoundingClientRect();
+      const pts = pins.map(p => { const r = p.getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2;
+        d += ` C ${x0} ${my}, ${x1} ${my}, ${x1} ${y1}`;
+      }
+      bg.setAttribute("d", d); fg.setAttribute("d", d);
+      len = fg.getTotalLength();
+      fg.style.strokeDasharray = len;
+      update();
+    };
+    const update = () => {
+      const vh = window.innerHeight, line = vh * 0.6;
+      const box = map.getBoundingClientRect();
+      const prog = Math.max(0, Math.min(1, (line - box.top) / box.height));
+      fg.style.strokeDashoffset = len * (1 - prog);
+      items.forEach(it => it.classList.toggle("lit", it.getBoundingClientRect().top + 24 < line));
+      zones.forEach(z => z.classList.toggle("lit", z.getBoundingClientRect().top + 40 < line));
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    layout();
+    const rv = route.querySelector("[data-route-video]");
+    if (rv && "IntersectionObserver" in window) new IntersectionObserver(es => (es[0].isIntersecting ? rv.play().catch(() => {}) : rv.pause()), { threshold: 0.2 }).observe(rv);
+  }
+
+  /* ---------- Bandă video de sus: buclă continuă ---------- */
+  const reelTrack = document.querySelector("[data-reel]");
+  document.querySelectorAll(".niche-track").forEach(t => [...t.children].forEach(li => t.appendChild(li.cloneNode(true))));
+  if (reelTrack) {
+    // dublăm clipurile ca bucla să nu aibă cusătură
+    [...reelTrack.children].forEach(li => reelTrack.appendChild(li.cloneNode(true)));
+    const reelVids = reelTrack.querySelectorAll("video");
+    reelVids.forEach(v => { v.muted = true; });
+    const reel = reelTrack.parentElement;
+    const toggle = on => {
+      reel.classList.toggle("paused", !on);
+      reelVids.forEach(v => (on ? v.play().catch(() => {}) : v.pause()));
+    };
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => toggle(es[0].isIntersecting), { threshold: 0 }).observe(reel);
+  }
+
   /* ---------- Black Friday: bandă, countdown, expirare ---------- */
   const end = new Date(CONFIG.bfEnd).getTime();
   const expired = () => Date.now() > end;
@@ -65,115 +120,6 @@ document.addEventListener("DOMContentLoaded", () => {
     tick(); setInterval(tick, 1000);
   }
 
-  /* ---------- Studio BODY × HOOKS ---------- */
-  const studio = document.querySelector("[data-studio]");
-  if (studio) {
-    const HOOKS = [
-      "Știi că mașina ta are un portbagaj în față?",
-      "Cablul de încărcare, iar printre bagaje?",
-      "Cel mai ignorat spațiu din mașina electrică.",
-      "Ce ții tu în frunk?",
-      "Nu mai muta tot portbagajul ca să scoți cablul.",
-      "Am găsit locul perfect pentru cablu.",
-      "Dacă ai mașină electrică, uită-te aici.",
-      "Frunk-ul tău arată așa?",
-      "5 secunde și e montat.",
-      "Ce nu-ți spune nimeni despre frunk.",
-    ];
-    const BODIES = ["Demonstrație", "Problemă", "Înainte / după"];
-    const $ = sel => studio.querySelector(sel);
-    const elBodies = $("[data-bodies]"), elHooks = $("[data-hooks]"), elOut = $("[data-output]");
-    const elText = $("[data-hook-text]"), elTag = $("[data-tag]"), elK = $("[data-k]"), elN = $("[data-n]");
-    const elSegBody = $("[data-seg-body]"), elPlay = $("[data-playhead]"), elOutLabel = $("[data-out-label]");
-    const elB = $("[data-b]"), elH = $("[data-h]"), elTotal = $("[data-total]");
-    const vid = $("[data-studio-video]");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let nb = 3, nh = 10, bi = 0, hi = 0, timer = null, holdUntil = 0, interacted = false;
-    const STEP = 2600; // ms per creativ
-    const pad = n => String(n).padStart(2, "0");
-    const hookText = i => i < HOOKS.length ? HOOKS[i] : `Hook ${i + 1}: încă o deschidere de testat`;
-    const bodyName = i => i < BODIES.length ? BODIES[i] : `Body ${i + 1}`;
-
-    function build() {
-      elBodies.innerHTML = Array.from({ length: Math.min(nb, 4) }, (_, i) =>
-        `<button type="button" data-bi="${i}"><b>B${i + 1}</b>${bodyName(i)}</button>`).join("") +
-        (nb > 4 ? `<span class="more">+${nb - 4}</span>` : "");
-      const shown = Math.min(nh, 10);
-      elHooks.innerHTML = Array.from({ length: shown }, (_, i) =>
-        `<li><button type="button" data-hi="${i}"><span class="hn">H${pad(i + 1)}</span><span class="ht">${hookText(i)}</span></button></li>`).join("") +
-        (nh > shown ? `<li class="more">+ încă ${nh - shown} hook-uri</li>` : "");
-      elOut.innerHTML = Array.from({ length: nb * nh }, (_, i) => `<i data-c="${i}"></i>`).join("");
-      elB.textContent = nb; elH.textContent = nh; elTotal.textContent = nb * nh;
-      elN.textContent = pad(nb * nh); elOutLabel.textContent = `${nb} × ${nh}`;
-      bi = Math.min(bi, nb - 1); hi = Math.min(hi, nh - 1);
-      paint(true);
-    }
-
-    function paint(instant) {
-      const k = bi * nh + hi;
-      elBodies.querySelectorAll("[data-bi]").forEach(b => b.classList.toggle("on", +b.dataset.bi === bi));
-      elHooks.querySelectorAll("[data-hi]").forEach(b => b.classList.toggle("on", +b.dataset.hi === hi));
-      elOut.querySelectorAll("i").forEach((c, i) => { c.classList.toggle("done", i < k); c.classList.toggle("now", i === k); });
-      elK.textContent = pad(k + 1);
-      elSegBody.textContent = `BODY ${bi + 1}`;
-      // animăm hook-ul nou: intră textul, apoi trece pe body
-      elText.classList.remove("in"); elTag.textContent = `HOOK ${pad(hi + 1)}`; elTag.classList.remove("body");
-      void elText.offsetWidth;
-      elText.textContent = hookText(hi);
-      elText.classList.add("in");
-      elPlay.style.animation = "none"; void elPlay.offsetWidth;
-      if (!reduce) elPlay.style.animation = `playhead ${STEP}ms linear forwards`;
-      clearTimeout(paint.t);
-      paint.t = setTimeout(() => { elTag.textContent = `BODY ${bi + 1}`; elTag.classList.add("body"); elText.classList.remove("in"); }, reduce ? 99999 : STEP * 0.55);
-      // derulăm lista de hook-uri ca să se vadă cel activ
-      const on = elHooks.querySelector(".on");
-      if (on) {
-        const li = on.closest("li"), list = elHooks;
-        const top = li.offsetTop - list.clientHeight / 2 + li.clientHeight / 2;
-        list.scrollTo({ top: Math.max(0, top), behavior: instant ? "auto" : "smooth" });
-      }
-    }
-
-    function next() {
-      if (Date.now() < holdUntil) return;
-      hi++;
-      if (hi >= nh) { hi = 0; bi = (bi + 1) % nb; }
-      paint();
-    }
-    const hold = () => { holdUntil = Date.now() + 6000; if (!interacted) { interacted = true; track("calculator_use"); } };
-
-    studio.addEventListener("click", e => {
-      const b = e.target.closest("[data-bi]"), h = e.target.closest("[data-hi]"), st = e.target.closest("[data-step]");
-      if (b) { bi = +b.dataset.bi; hi = 0; hold(); paint(); }
-      if (h) { hi = +h.dataset.hi; hold(); paint(); }
-      if (st) {
-        const d = +st.dataset.d;
-        if (st.dataset.step === "b") nb = Math.max(1, Math.min(12, nb + d));
-        else nh = Math.max(1, Math.min(15, nh + d));
-        hold(); build();
-      }
-    });
-
-    // pornește doar când secțiunea e pe ecran
-    const start = () => { if (!timer && !reduce) timer = setInterval(next, STEP); vid && vid.play().catch(() => {}); };
-    const stop = () => { clearInterval(timer); timer = null; vid && vid.pause(); };
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(es => es.forEach(e => (e.isIntersecting ? start() : stop())), { threshold: 0.25 }).observe(studio);
-    } else start();
-
-    build();
-
-    const toForm = studio.querySelector("[data-calc-cta]");
-    if (toForm) toForm.addEventListener("click", () => {
-      track("calculator_to_form", { creative: nb * nh });
-      const n = document.querySelector("#f-numar");
-      const s = document.querySelector("#f-structura-hooks");
-      if (n) n.value = `${nb} body × ${nh} hook-uri = ${nb * nh} creative`;
-      if (s) s.checked = true;
-    });
-  }
-
   /* ---------- Portofoliu: filtre + video ---------- */
   const filters = document.querySelectorAll("[data-filter]");
   if (filters.length) {
@@ -186,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   /* Clipurile din portofoliu pornesc singure (fără sunet) când ajungi la ele.
      Cele care intră pe ecran în același moment pornesc împreună, de la început. */
-  const vids = [...document.querySelectorAll(".work .frame video")];
+  const vids = [...document.querySelectorAll(".frame video[data-full]")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const pauseOthersWithSound = keep => vids.forEach(o => { if (o !== keep && !o.muted) o.pause(); });
 
@@ -256,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (!r.ok) throw new Error();
           form.reset();
           track("generate_lead", { formular: form.dataset.subject || "oferta", metoda: "formular" });
-          status.textContent = "Am primit cererea. Ne uităm pe produs și revenim cu o propunere de structură, de obicei în 1–2 zile lucrătoare.";
+          status.textContent = "Am primit cererea. Te sună un reprezentant ARO Media în maxim 24 de ore.";
           status.classList.add("ok");
         } catch {
           status.innerHTML = `Nu s-a putut trimite. Scrie-ne direct la <a href="mailto:${CONFIG.contactEmail}">${CONFIG.contactEmail}</a>.`;
